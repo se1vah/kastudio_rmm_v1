@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { StudioDetails } from '@/lib/types';
 import StudioLogoCard from './StudioLogoCard';
 import StudioDetailsForm from './StudioDetailsForm';
-import { Info } from 'lucide-react';
+import { Camera, Sparkles } from 'lucide-react';
 
 interface StudioProfileProps {
   studioInfo?: StudioDetails | null;
@@ -85,27 +85,39 @@ export default function StudioProfile({
   };
 
   return (
-    <div className="space-y-6 animate-fade-in max-w-4xl mx-auto">
-      <div className="flex items-center space-x-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
-        <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
-          <Info className="w-5 h-5" />
-        </div>
-        <div>
-          <h1 className="text-lg font-extrabold text-slate-900 dark:text-white">
-            Studio Details & Branding Settings
-          </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Configure studio contact info, address, owner details, and brand logo for client invoices.
-          </p>
+    <div className="space-y-6 animate-fade-in max-w-5xl mx-auto">
+      {/* Top Banner Header Card */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl text-white">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 relative z-10">
+          <div className="p-4 bg-indigo-600/30 rounded-2xl border border-indigo-500/30 text-indigo-300 flex-shrink-0 shadow-lg">
+            <Camera className="w-10 h-10" />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[11px] font-bold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Premier Photography & Framing Studio</span>
+            </div>
+
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
+              {formData.studio_name || studioInfo?.studio_name || 'KA STUDIO RAMESWARAM'}
+            </h1>
+
+            <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              Specialized in high-resolution portrait printing, custom glass frame fabrication, passport photography, and event album design.
+            </p>
+          </div>
         </div>
       </div>
 
+      {/* Studio Logo Upload Section */}
       <StudioLogoCard
         logoPreview={logoPreview}
         onFileSelect={handleFileSelect}
         onResetLogo={handleResetLogo}
       />
 
+      {/* Studio Contact & Location Details Form */}
       <StudioDetailsForm
         formData={formData}
         onChange={handleFieldChange}
