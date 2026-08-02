@@ -37,7 +37,7 @@ export function useStudioApp() {
     isOpen: false,
     title: '',
     message: '',
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const showToast = useCallback(
