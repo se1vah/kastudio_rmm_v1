@@ -10,7 +10,7 @@ export default function EditInvoicePage() {
   const params = useParams();
   const id = Number(params.id);
 
-  const { products, invoices, handleSaveInvoice } = useDashboard();
+  const { products, invoices, handleSaveInvoice, showToast } = useDashboard();
   const initialInvoice = invoices.find((inv) => inv.id === id) || null;
 
   return (
@@ -22,6 +22,7 @@ export default function EditInvoicePage() {
         router.push('/invoices');
       }}
       onCancel={() => router.push('/invoices')}
+      showToast={showToast}
     />
   );
 }

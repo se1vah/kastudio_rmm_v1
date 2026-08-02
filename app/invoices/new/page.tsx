@@ -7,7 +7,7 @@ import { useDashboard } from '../../dashboard/DashboardContext';
 
 export default function NewInvoicePage() {
   const router = useRouter();
-  const { products, handleSaveInvoice } = useDashboard();
+  const { products, handleSaveInvoice, showToast } = useDashboard();
 
   return (
     <InvoiceForm
@@ -17,6 +17,7 @@ export default function NewInvoicePage() {
         router.push('/invoices');
       }}
       onCancel={() => router.push('/invoices')}
+      showToast={showToast}
     />
   );
 }
