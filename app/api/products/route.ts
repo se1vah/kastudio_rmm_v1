@@ -2,13 +2,23 @@ import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const [rows] = await pool.query<RowDataPacket[]>(
-      'SELECT id, product_name, price, glass_price, gst, status FROM products WHERE status = 1 ORDER BY id DESC'
-    );
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get('search')?.trim();
 
-    // Format numbers
+    let query = 'SELECT id, product_name, price, glass_price, gst, status FROM products WHERE status = 1';
+    const params: (string | number)[] = [];
+
+    if (search) {
+      query += ' AND product_name LIKE ?';
+      params.push(`%${search}%`);
+    }
+
+    query += ' ORDER BY id DESC';
+
+    const [rows] = await pool.query<RowDataPacket[]>(query, params);
+
     const products = rows.map((r) => ({
       id: r.id,
       product_name: r.product_name,
@@ -19,10 +29,11 @@ export async function GET() {
     }));
 
     return NextResponse.json({ success: true, products });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Products GET Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -50,10 +61,11 @@ export async function POST(request: Request) {
       id: result.insertId,
       message: 'Product variant created successfully',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Products POST Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

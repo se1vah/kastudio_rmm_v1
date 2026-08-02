@@ -18,7 +18,11 @@ export interface InvoiceItem {
   apply_gst?: boolean;
   gst: number;
   total: number;
+  tempId?: string;
+  gstRate: number;
 }
+
+export type FormInvoiceItem = InvoiceItem;
 
 export interface Invoice {
   id: number;
@@ -52,4 +56,5 @@ export interface StudioDetails {
   address: string;
   logo_filename?: string | null;
   logo_url?: string | null;
+  logo?: string | null;
 }

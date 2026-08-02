@@ -49,7 +49,7 @@ export default function ConfirmModal({
 
       {/* Modal Container */}
       <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 space-y-6 animate-scale-up">
-        
+
         {/* Close Button */}
         <button
           onClick={onCancel}
@@ -62,11 +62,10 @@ export default function ConfirmModal({
         {/* Modal Header & Icon */}
         <div className="flex items-start space-x-4">
           <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 ${
-              isDangerous
+            className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 ${isDangerous
                 ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50'
                 : 'bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-900/50'
-            }`}
+              }`}
           >
             {isDangerous ? (
               <Trash2 className="w-6 h-6" />
@@ -103,7 +102,7 @@ export default function ConfirmModal({
             type="button"
             onClick={onCancel}
             disabled={isLoading}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-indigo-600 dark:border-indigo-500 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-xs font-bold transition-all shadow-sm disabled:opacity-50"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800/80 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold transition-all shadow-sm disabled:opacity-50"
           >
             {cancelText}
           </button>
@@ -111,11 +110,10 @@ export default function ConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-lg transition-all active:scale-95 flex items-center justify-center space-x-2 ${
-              isDangerous
+            className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-lg transition-all active:scale-95 flex items-center justify-center space-x-2 ${isDangerous
                 ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 shadow-rose-600/20'
                 : 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 shadow-amber-600/20'
-            } disabled:opacity-50`}
+              } disabled:opacity-50`}
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{isLoading ? 'Processing...' : confirmText}</span>

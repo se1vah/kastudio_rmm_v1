@@ -20,10 +20,11 @@ export async function PUT(
       success: true,
       message: 'Product variant updated successfully',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Products PUT Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -44,10 +45,11 @@ export async function DELETE(
       success: true,
       message: 'Product variant removed successfully',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Products DELETE Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

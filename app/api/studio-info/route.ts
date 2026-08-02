@@ -62,10 +62,11 @@ export async function GET() {
     };
 
     return NextResponse.json({ success: true, studio });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Studio GET Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -84,18 +85,25 @@ export async function POST(request: Request) {
     const resetLogo = formData.get('reset_logo') === 'true';
 
     const logoFile = formData.get('logo');
-    let newLogoFilename: string | null | undefined = undefined, filename: string = "", filePath: string = "";
+    let newLogoFilename: string | null | undefined = undefined;
+    let filename = '';
+    let filePath = '';
     const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-
 
     const [rows] = await pool.query<RowDataPacket[]>('SELECT id, logo_filename FROM studio_details ORDER BY id ASC LIMIT 1');
     const existing = rows[0];
 
     if (resetLogo) {
       newLogoFilename = null;
-      filename = existing?.logo_filename || "";
-      filePath = path.join(uploadDir, filename);
-      await fs.unlink(filePath);
+      filename = existing?.logo_filename || '';
+      if (filename) {
+        filePath = path.join(uploadDir, filename);
+        try {
+          await fs.unlink(filePath);
+        } catch {
+          // File might not exist
+        }
+      }
     } else if (logoFile && typeof logoFile === 'object' && 'name' in logoFile && 'arrayBuffer' in logoFile) {
       const fileObj = logoFile as File;
       if (fileObj.size > 0) {
@@ -146,10 +154,11 @@ export async function POST(request: Request) {
       studio,
       message: 'Studio details updated successfully',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Studio POST Error:', error);
+    const message = error instanceof Error ? error.message : 'Server error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Server error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

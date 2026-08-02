@@ -1,12 +1,52 @@
 import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
+import { InvoiceItem } from '@/lib/types';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const [invRows] = await pool.query<RowDataPacket[]>(
-      'SELECT id, customer_name, customer_mobile, customer_address, subtotal, gst_amount, grand_total, payment_mode, remarks, created_at FROM invoices ORDER BY id DESC'
-    );
+    const { searchParams } = new URL(request.url);
+    const customerName = searchParams.get('customerName')?.trim();
+    const customerMobile = searchParams.get('customerMobile')?.trim();
+    const dateFrom = searchParams.get('dateFrom')?.trim();
+    const dateTo = searchParams.get('dateTo')?.trim();
+    const search = searchParams.get('search')?.trim();
+
+    let invQuery = 'SELECT id, customer_name, customer_mobile, customer_address, subtotal, gst_amount, grand_total, payment_mode, remarks, created_at FROM invoices';
+    const whereConditions: string[] = [];
+    const invParams: (string | number)[] = [];
+
+    if (search) {
+      whereConditions.push('(customer_name LIKE ? OR customer_mobile LIKE ?)');
+      invParams.push(`%${search}%`, `%${search}%`);
+    } else {
+      if (customerName) {
+        whereConditions.push('customer_name LIKE ?');
+        invParams.push(`%${customerName}%`);
+      }
+      if (customerMobile) {
+        whereConditions.push('customer_mobile LIKE ?');
+        invParams.push(`%${customerMobile}%`);
+      }
+    }
+
+    if (dateFrom) {
+      whereConditions.push('created_at >= ?');
+      invParams.push(`${dateFrom} 00:00:00`);
+    }
+
+    if (dateTo) {
+      whereConditions.push('created_at <= ?');
+      invParams.push(`${dateTo} 23:59:59`);
+    }
+
+    if (whereConditions.length > 0) {
+      invQuery += ' WHERE ' + whereConditions.join(' AND ');
+    }
+
+    invQuery += ' ORDER BY id DESC';
+
+    const [invRows] = await pool.query<RowDataPacket[]>(invQuery, invParams);
 
     const [itemRows] = await pool.query<RowDataPacket[]>(
       'SELECT ii.id, ii.invoice_id, ii.product_id, ii.category, ii.quantity, ii.price, ii.gst, ii.total, p.product_name FROM invoice_items ii LEFT JOIN products p ON ii.product_id = p.id'
@@ -43,10 +83,11 @@ export async function GET() {
     });
 
     return NextResponse.json({ success: true, invoices });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Invoices GET Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -91,7 +132,7 @@ export async function POST(request: Request) {
     const invoiceId = result.insertId;
 
     if (items && Array.isArray(items) && items.length > 0) {
-      const itemValues = items.map((item: any) => [
+      const itemValues = items.map((item: Partial<InvoiceItem>) => [
         invoiceId,
         item.product_id,
         item.category || 'Normal',
@@ -112,10 +153,11 @@ export async function POST(request: Request) {
       id: invoiceId,
       message: 'Invoice created successfully in database',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Invoices POST Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

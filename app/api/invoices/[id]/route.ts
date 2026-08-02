@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { ResultSetHeader } from 'mysql2';
+import { InvoiceItem } from '@/lib/types';
 
 export async function PUT(
   request: Request,
@@ -40,7 +41,7 @@ export async function PUT(
     await pool.query('DELETE FROM invoice_items WHERE invoice_id = ?', [id]);
 
     if (items && Array.isArray(items) && items.length > 0) {
-      const itemValues = items.map((item: any) => [
+      const itemValues = items.map((item: Partial<InvoiceItem>) => [
         id,
         item.product_id,
         item.category || 'Normal',
@@ -60,10 +61,11 @@ export async function PUT(
       success: true,
       message: 'Invoice updated successfully in database',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Invoices PUT Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -82,10 +84,11 @@ export async function DELETE(
       success: true,
       message: 'Invoice deleted successfully from database',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Invoices DELETE Error:', error);
+    const message = error instanceof Error ? error.message : 'Database error';
     return NextResponse.json(
-      { success: false, error: error.message || 'Database error' },
+      { success: false, error: message },
       { status: 500 }
     );
   }

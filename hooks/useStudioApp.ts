@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { ActiveTab, Invoice, Product, StudioDetails } from '@/lib/types';
+import { Invoice, Product, StudioDetails } from '@/lib/types';
 import {
   fetchProductsApi,
   createProductApi,
@@ -14,16 +14,14 @@ import {
 } from '@/lib/api';
 
 export function useStudioApp() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
-  const [isCreatingEditingInvoice, setIsCreatingEditingInvoice] = useState(false);
-  const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null);
-
   const [products, setProducts] = useState<Product[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [studioInfo, setStudioInfo] = useState<StudioDetails | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Default to true for consistent SSR hydration matching
   const [darkMode, setDarkMode] = useState<boolean>(true);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
 
@@ -51,6 +49,16 @@ export function useStudioApp() {
     []
   );
 
+  // Load saved theme preference after client mount
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('kastudio_theme');
+    if (savedTheme === 'light') {
+      Promise.resolve().then(() => setDarkMode(false));
+    } else if (savedTheme === 'dark') {
+      Promise.resolve().then(() => setDarkMode(true));
+    }
+  }, []);
+
   // Load initial data from database
   const loadDataFromDb = useCallback(async () => {
     setLoading(true);
@@ -76,16 +84,38 @@ export function useStudioApp() {
   }, []);
 
   useEffect(() => {
-    loadDataFromDb();
-  }, [loadDataFromDb]);
+    let isMounted = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const [prodsData, invsData, studioData] = await Promise.all([
+          fetchProductsApi(),
+          fetchInvoicesApi(),
+          fetchStudioInfoApi(),
+        ]);
+        if (isMounted) {
+          setProducts(prodsData);
+          setInvoices(invsData);
+          if (studioData) {
+            setStudioInfo(studioData);
+            if (studioData.logo_url) {
+              setLogoUrl(studioData.logo_url);
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Failed loading data from DB:', err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    })();
 
-  // Sync dark mode class & save preference
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('kastudio_theme');
-    if (savedTheme === 'light') setDarkMode(false);
-    else if (savedTheme === 'dark') setDarkMode(true);
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
+  // Sync dark mode class & save preference
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
@@ -164,21 +194,6 @@ export function useStudioApp() {
     });
   };
 
-  const handleStartCreateInvoice = () => {
-    setEditingInvoice(null);
-    setIsCreatingEditingInvoice(true);
-  };
-
-  const handleStartEditInvoice = (inv: Invoice) => {
-    setEditingInvoice(inv);
-    setIsCreatingEditingInvoice(true);
-  };
-
-  const handleViewPrintInvoice = (inv: Invoice) => {
-    setEditingInvoice(inv);
-    setIsCreatingEditingInvoice(true);
-  };
-
   const handleSaveInvoice = async (
     invoiceData: Omit<Invoice, 'id'> & { id?: number }
   ) => {
@@ -221,10 +236,6 @@ export function useStudioApp() {
         showToast(`Unable to save invoice record. Please try again.`, 'error');
       }
     }
-
-    setIsCreatingEditingInvoice(false);
-    setEditingInvoice(null);
-    setActiveTab('invoices');
   };
 
   const handleDeleteInvoice = (id: number) => {
@@ -247,22 +258,7 @@ export function useStudioApp() {
     });
   };
 
-  const handleCancelInvoiceForm = () => {
-    setIsCreatingEditingInvoice(false);
-    setEditingInvoice(null);
-  };
-
-  const handleSelectTab = (tab: ActiveTab) => {
-    setActiveTab(tab);
-    setIsCreatingEditingInvoice(false);
-    setEditingInvoice(null);
-  };
-
   return {
-    activeTab,
-    setActiveTab,
-    isCreatingEditingInvoice,
-    editingInvoice,
     products,
     invoices,
     studioInfo,
@@ -281,12 +277,8 @@ export function useStudioApp() {
     handleSaveStudioDetails,
     handleSaveProduct,
     handleDeleteProduct,
-    handleStartCreateInvoice,
-    handleStartEditInvoice,
-    handleViewPrintInvoice,
     handleSaveInvoice,
     handleDeleteInvoice,
-    handleCancelInvoiceForm,
-    handleSelectTab,
+    loadDataFromDb,
   };
 }

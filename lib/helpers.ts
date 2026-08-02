@@ -21,6 +21,7 @@ export function calculateItemTotals(
     price,
     gst: gstAmt,
     total: subtotal + gstAmt,
+    gstRate
   };
 }
 
