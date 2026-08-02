@@ -26,7 +26,7 @@ CREATE TABLE `invoice_items` (
   `id` int NOT NULL AUTO_INCREMENT,
   `invoice_id` int DEFAULT NULL,
   `product_id` int DEFAULT NULL,
-  `category` enum('Normal','Glass') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'Normal',
+  `category` enum('Normal','Glass') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'Normal',
   `quantity` int DEFAULT NULL,
   `price` decimal(10,2) DEFAULT NULL,
   `gst` decimal(10,2) DEFAULT NULL,
@@ -60,12 +60,12 @@ CREATE TABLE `invoices` (
   `subtotal` decimal(10,2) DEFAULT NULL,
   `gst_amount` decimal(10,2) DEFAULT NULL,
   `grand_total` decimal(10,2) DEFAULT NULL,
-  `payment_mode` varchar(30) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `remarks` text COLLATE utf8mb4_general_ci,
+  `payment_mode` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `remarks` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `customer_name` varchar(150) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `customer_mobile` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `customer_address` text COLLATE utf8mb4_general_ci,
+  `customer_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `customer_mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `customer_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -88,7 +88,7 @@ DROP TABLE IF EXISTS `products`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `products` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `product_name` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `product_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `price` decimal(10,2) DEFAULT NULL,
   `glass_price` decimal(10,2) DEFAULT NULL,
   `gst` decimal(5,2) DEFAULT NULL,
@@ -146,4 +146,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-08-02  3:11:11
+-- Dump completed on 2026-08-02 18:40:10
