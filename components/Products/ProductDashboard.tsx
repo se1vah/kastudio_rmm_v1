@@ -56,17 +56,17 @@ export default function ProductDashboard({
   const displayedProducts = debouncedSearch.trim() ? filteredResults : initialProducts;
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in max-w-5xl mx-auto">
       <ProductHeader
         productCount={displayedProducts.length}
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
         isSearching={isSearching}
         onAddProduct={onAddProduct}
       />
 
       <ProductTable
         products={displayedProducts}
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
         isSearching={isSearching}
         onEditProduct={onEditProduct}
         onDeleteProduct={onDeleteProduct}
