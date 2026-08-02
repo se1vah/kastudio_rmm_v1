@@ -14,6 +14,8 @@ interface CustomerInfoFieldsProps {
   setCreatedAt: (date: string) => void;
   remarks: string;
   setRemarks: (remarks: string) => void;
+  setEnableGst?: (enable: boolean) => void;
+  enableGst: boolean;
 }
 
 export default function CustomerInfoFields({
@@ -27,6 +29,8 @@ export default function CustomerInfoFields({
   setCreatedAt,
   remarks,
   setRemarks,
+  setEnableGst,
+  enableGst
 }: CustomerInfoFieldsProps) {
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-4">
@@ -108,18 +112,34 @@ export default function CustomerInfoFields({
 
         <div>
           <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-            Remarks / Order Notes
+            Remarks
           </label>
           <div className="relative flex items-center">
             <FileText className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none flex-shrink-0" />
             <input
               type="text"
-              placeholder="Special instructions, frame size details, studio notes..."
+              placeholder="Remarks..."
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
+        </div>
+
+        <div className="flex items-center">
+          {setEnableGst && (
+            <>
+              <input
+                type="checkbox"
+                checked={enableGst}
+                onChange={(e) => setEnableGst(e.target.checked)}
+                className="mr-2"
+              />
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Add GST
+              </span>
+            </>
+          )}
         </div>
       </div>
 

@@ -2,16 +2,19 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { StudioDetails } from '@/lib/types';
 import { PlusCircle } from 'lucide-react';
 
 interface OverviewBannerProps {
   ownerName?: string;
   onCreateInvoice?: () => void;
+  studioInfo?: StudioDetails | null;
 }
 
 export default function OverviewBanner({
   ownerName = 'Laskhmanan',
   onCreateInvoice,
+  studioInfo
 }: OverviewBannerProps) {
   return (
     <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-white p-6 sm:p-8 shadow-xl shadow-indigo-950/20 border border-indigo-700/30">
@@ -20,7 +23,7 @@ export default function OverviewBanner({
         <div className="space-y-2 max-w-xl">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-semibold backdrop-blur-sm border border-white/10">
             <SparklesIcon className="w-3.5 h-3.5 text-amber-300" />
-            <span>KA Studio Rameswaram Management</span>
+            <span>{studioInfo?.studio_name}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome back, {ownerName}!

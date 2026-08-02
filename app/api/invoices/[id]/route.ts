@@ -14,6 +14,7 @@ export async function PUT(
       customer_name,
       customer_mobile,
       customer_address,
+      created_at,
       subtotal,
       gst_amount,
       grand_total,
@@ -23,7 +24,7 @@ export async function PUT(
     } = body;
 
     await pool.query<ResultSetHeader>(
-      'UPDATE invoices SET customer_name=?, customer_mobile=?, customer_address=?, subtotal=?, gst_amount=?, grand_total=?, payment_mode=?, remarks=? WHERE id=?',
+      'UPDATE invoices SET customer_name=?, customer_mobile=?, customer_address=?, subtotal=?, gst_amount=?, grand_total=?, payment_mode=?, remarks=?, created_at=? WHERE id=?',
       [
         customer_name,
         customer_mobile || '',
@@ -33,6 +34,7 @@ export async function PUT(
         grand_total || 0,
         payment_mode || 'Cash',
         remarks || '',
+        created_at || new Date().toISOString(),
         id,
       ]
     );

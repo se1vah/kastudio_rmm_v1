@@ -64,7 +64,7 @@ export function validateInvoice(customerName: string, items: InvoiceItem[]): { v
   if (hasDefaultItem) {
     return {
       valid: false,
-      errorMsg: 'Please select a valid frame product for all line items before saving.',
+      errorMsg: 'Please select a valid product for all line items before saving.',
     };
   }
 

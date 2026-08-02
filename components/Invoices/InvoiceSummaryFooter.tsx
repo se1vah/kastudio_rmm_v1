@@ -19,7 +19,7 @@ export default function InvoiceSummaryFooter({
         Showing {displayedCount} invoice records
       </span>
       <div className="flex items-center space-x-2 mt-1 sm:mt-0">
-        <span className="text-slate-500 dark:text-slate-400">Total Filtered Revenue:</span>
+        <span className="text-slate-500 dark:text-slate-400">Total Revenue:</span>
         <span className="text-slate-900 dark:text-white font-extrabold text-sm">
           ₹{totalFilteredAmount.toFixed(2)}
         </span>

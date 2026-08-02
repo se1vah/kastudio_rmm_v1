@@ -28,14 +28,60 @@ export default function RecentInvoicesTable({ recentInvoices }: RecentInvoicesTa
         </Link>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Mobile Key-Value Card View */}
+      <div className="block md:hidden space-y-3">
+        {recentInvoices.map((inv) => (
+          <div
+            key={inv.id}
+            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 space-y-2 text-xs"
+          >
+            <div className="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Invoice ID</span>
+              <span className="font-bold text-indigo-600 dark:text-indigo-400">#INV-{inv.id}</span>
+            </div>
+
+            <div className="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Customer Name</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{inv.customer_name}</span>
+            </div>
+
+            <div className="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Mobile</span>
+              <span className="text-slate-700 dark:text-slate-300">{inv.customer_mobile || '-'}</span>
+            </div>
+
+            <div className="flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Payment Mode</span>
+              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                {inv.payment_mode || 'Cash'}
+              </span>
+            </div>
+
+            <div className="flex justify-between items-center pt-1">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Grand Total</span>
+              <span className="font-extrabold text-slate-900 dark:text-white text-sm">
+                ₹{inv.grand_total.toFixed(2)}
+              </span>
+            </div>
+          </div>
+        ))}
+
+        {recentInvoices.length === 0 && (
+          <div className="py-6 text-center text-slate-500 text-xs">
+            No invoices recorded yet.
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-semibold uppercase">
             <tr>
               <th className="px-3 py-2.5 rounded-l-lg">Invoice ID</th>
-              <th className="px-3 py-2.5">Customer</th>
+              <th className="px-3 py-2.5">Customer Name</th>
               <th className="px-3 py-2.5">Mobile</th>
-              <th className="px-3 py-2.5">Payment</th>
+              <th className="px-3 py-2.5">Payment Mode</th>
               <th className="px-3 py-2.5 text-right rounded-r-lg">Grand Total</th>
             </tr>
           </thead>

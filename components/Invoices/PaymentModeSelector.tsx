@@ -15,8 +15,8 @@ export default function PaymentModeSelector({
 }: PaymentModeSelectorProps) {
   const modes = [
     { id: 'Cash', label: 'Cash Payment', icon: Wallet, img: '/payment_cash.png' },
-    { id: 'UPI', label: 'UPI / QR Code', icon: Smartphone, img: '/payment_upi.png' },
-    { id: 'Card', label: 'Card Swipe', icon: CreditCard, img: '/payment_card.png' },
+    { id: 'UPI', label: 'UPI', icon: Smartphone, img: '/payment_upi.png' },
+    { id: 'Card', label: 'Card', icon: CreditCard, img: '/payment_card.png' },
     { id: 'NetBanking', label: 'Net Banking', icon: Landmark, img: '/payment_netbanking.png' },
   ];
 
@@ -24,10 +24,10 @@ export default function PaymentModeSelector({
     paymentMode === 'Cash'
       ? '/payment_cash.png'
       : paymentMode === 'UPI'
-      ? '/payment_upi.png'
-      : paymentMode === 'Card'
-      ? '/payment_card.png'
-      : '/payment_netbanking.png';
+        ? '/payment_upi.png'
+        : paymentMode === 'Card'
+          ? '/payment_card.png'
+          : '/payment_netbanking.png';
 
   return (
     <div className="space-y-2">
@@ -44,11 +44,10 @@ export default function PaymentModeSelector({
               key={mode.id}
               type="button"
               onClick={() => setPaymentMode(mode.id as Invoice['payment_mode'])}
-              className={`flex flex-col items-center p-2.5 rounded-2xl border transition-all cursor-pointer select-none ${
-                isSelected
-                  ? 'bg-indigo-50 dark:bg-indigo-950/80 border-indigo-500 text-indigo-900 dark:text-indigo-200 shadow-md ring-2 ring-indigo-500/20 scale-[1.02]'
-                  : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-800'
-              }`}
+              className={`flex flex-col items-center p-2.5 rounded-2xl border transition-all cursor-pointer select-none ${isSelected
+                ? 'bg-indigo-50 dark:bg-indigo-950/80 border-indigo-500 text-indigo-900 dark:text-indigo-200 shadow-md ring-2 ring-indigo-500/20 scale-[1.02]'
+                : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-800'
+                }`}
             >
               <div className="w-7 h-7 mb-1 flex items-center justify-center">
                 <img

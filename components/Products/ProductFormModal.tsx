@@ -112,7 +112,7 @@ export default function ProductFormModal({
               className="flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50"
             >
               <Save className="w-3.5 h-3.5" />
-              <span>{isSaving ? 'Saving...' : product ? 'Update Variant' : 'Create Variant'}</span>
+              <span>{isSaving ? 'Saving...' : product ? 'Update Product' : 'Create Product'}</span>
             </button>
           </div>
         </form>

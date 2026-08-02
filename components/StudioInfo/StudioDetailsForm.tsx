@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { StudioDetails } from '@/lib/types';
-import { User, Phone, Mail, MapPin, Save, Frame, Percent, Clock } from 'lucide-react';
+import { User, Phone, Mail, MapPin, Save } from 'lucide-react';
 
 interface StudioDetailsFormProps {
   formData: Partial<StudioDetails>;
@@ -155,51 +155,6 @@ export default function StudioDetailsForm({
           <Save className="w-4 h-4" />
           <span>{isSaving ? 'Saving Changes...' : 'Save Studio Details & Upload Logo'}</span>
         </button>
-      </div>
-
-      {/* Studio Services & Offerings Footer Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm space-y-4 mt-6">
-        <h3 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
-          Studio Services & Offerings
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800 space-y-2">
-            <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 w-max">
-              <Frame className="w-4 h-4" />
-            </div>
-            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-              Glass & Wood Framing
-            </h4>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              Custom sizes from 4x4 to 30x60 inches with synthetic glass protection.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800 space-y-2">
-            <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 w-max">
-              <Percent className="w-4 h-4" />
-            </div>
-            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-              GST Compliant Billing
-            </h4>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              Instant GST tax receipt invoices for client transparency and business records.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200/60 dark:border-slate-800 space-y-2">
-            <div className="p-2 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 w-max">
-              <Clock className="w-4 h-4" />
-            </div>
-            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-              Fast Turnaround
-            </h4>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              Rapid processing for passport photos, canvas prints, and custom frame orders.
-            </p>
-          </div>
-        </div>
       </div>
     </form>
   );

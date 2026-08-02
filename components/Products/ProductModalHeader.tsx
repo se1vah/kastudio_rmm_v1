@@ -17,12 +17,12 @@ export default function ProductModalHeader({ isEdit, onClose }: ProductModalHead
         </div>
         <div>
           <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-            {isEdit ? 'Edit Product Variant' : 'Add New Frame Size Variant'}
+            {isEdit ? 'Edit Product' : 'Add New Product'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {isEdit
-              ? 'Update pricing and GST tax rates for this frame size.'
-              : 'Enter dimension size, normal rate, glass frame rate, and tax tier.'}
+              ? 'Update pricing and GST tax rates for this product.'
+              : 'Enter product details, normal rate, glass frame rate, and tax tier.'}
           </p>
         </div>
       </div>

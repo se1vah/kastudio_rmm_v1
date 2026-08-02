@@ -11,6 +11,7 @@ export default function HomePage() {
       invoices={invoices}
       products={products}
       ownerName={studioInfo?.owner_name || 'Laskhmanan'}
+      studioInfo={studioInfo}
     />
   );
 }

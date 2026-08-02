@@ -23,7 +23,7 @@ export default function InvoiceFilterBar({
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm space-y-3">
       <div className="flex items-center space-x-2 text-slate-700 dark:text-slate-300 font-semibold text-xs uppercase tracking-wider">
         <Filter className="w-4 h-4 text-indigo-500" />
-        <span>Filter Invoices (Server-Side)</span>
+        <span>Filter Invoices</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

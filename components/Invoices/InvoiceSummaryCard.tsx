@@ -30,12 +30,6 @@ export default function InvoiceSummaryCard({
   onPrint,
   isSubmitting = false,
 }: InvoiceSummaryCardProps) {
-  // Calculate dynamic average GST percentage based on added frame items
-  const gstAddedItem = items.filter((item) => item.gst > 0);
-  const effectiveGstRate = gstAddedItem?.length > 0 ? (gstAddedItem.reduce((acc, item) => acc + (item.gstRate || 0), 0) / gstAddedItem.length) : 0;
-  const displayGstRate = effectiveGstRate > 0
-    ? (effectiveGstRate % 1 === 0 ? effectiveGstRate.toFixed(0) : effectiveGstRate.toFixed(1))
-    : '0';
 
   const handlePrintOnly = () => {
     if (onPrint) {
@@ -58,7 +52,7 @@ export default function InvoiceSummaryCard({
 
         {enableGst && (
           <div className="flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 font-medium">
-            <span>GST Amount ({displayGstRate}%)</span>
+            <span>GST Amount</span>
             <span>+ ₹{(gstAmount || 0).toFixed(2)}</span>
           </div>
         )}
@@ -97,7 +91,7 @@ export default function InvoiceSummaryCard({
           className="w-full sm:w-auto flex items-center justify-center space-x-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50"
         >
           <Save className="w-4 h-4" />
-          <span>{isSubmitting ? 'Saving...' : 'Save & Record Invoice'}</span>
+          <span>{isSubmitting ? 'Saving...' : 'Save Invoice'}</span>
         </button>
       </div>
     </div>

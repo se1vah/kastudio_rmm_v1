@@ -100,6 +100,7 @@ export async function POST(request: Request) {
       customer_name,
       customer_mobile,
       customer_address,
+      created_at,
       subtotal,
       gst_amount,
       grand_total,
@@ -116,7 +117,7 @@ export async function POST(request: Request) {
     }
 
     const [result] = await pool.query<ResultSetHeader>(
-      'INSERT INTO invoices (customer_name, customer_mobile, customer_address, subtotal, gst_amount, grand_total, payment_mode, remarks, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())',
+      `INSERT INTO invoices (customer_name, customer_mobile, customer_address, subtotal, gst_amount, grand_total, payment_mode, remarks, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '${created_at}')`,
       [
         customer_name,
         customer_mobile || '',
@@ -126,6 +127,7 @@ export async function POST(request: Request) {
         grand_total || 0,
         payment_mode || 'Cash',
         remarks || '',
+        created_at || new Date().toISOString()
       ]
     );
 

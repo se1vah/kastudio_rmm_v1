@@ -111,7 +111,6 @@ export default function InvoiceDashboard({
           isSearching={isSearching}
           onEditInvoice={onEditInvoice}
           onDeleteInvoice={onDeleteInvoice}
-          onViewPrintInvoice={onViewPrintInvoice}
         />
 
         <InvoiceSummaryFooter

@@ -47,20 +47,11 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
 
       {/* Main Container */}
       <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {/* Mobile Navigation Drawer */}
-        <MobileNavDrawer
-          isOpen={mobileMenuOpen}
-          onCloseMobileMenu={() => setMobileMenuOpen(false)}
-          invoiceCount={invoices.length}
-          productCount={products.filter((p) => p.status).length}
-        />
-
         <div className="flex flex-col md:flex-row gap-8">
           {/* Desktop Sidebar Navigation */}
           <SidebarNav
             invoiceCount={invoices.length}
             productCount={products.filter((p) => p.status).length}
-            studioInfo={studioInfo}
           />
 
           {/* Active View Shell */}

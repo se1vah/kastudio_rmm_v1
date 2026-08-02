@@ -152,10 +152,10 @@ export function useStudioApp() {
         status: true,
       });
       if (res.success) {
-        showToast(`Frame variant "${productData.product_name}" updated successfully.`);
+        showToast(`Product "${productData.product_name}" updated successfully.`);
         await loadDataFromDb();
       } else {
-        showToast(`Unable to update frame variant details. Please try again.`, 'error');
+        showToast(`Unable to update product variant details. Please try again.`, 'error');
       }
     } else {
       const res = await createProductApi({
@@ -166,10 +166,10 @@ export function useStudioApp() {
         status: true,
       });
       if (res.success) {
-        showToast(`New frame variant "${productData.product_name}" added to master catalog.`);
+        showToast(`New Product "${productData.product_name}" added to master catalog.`);
         await loadDataFromDb();
       } else {
-        showToast(`Unable to add new frame variant. Please try again.`, 'error');
+        showToast(`Unable to add new Product. Please try again.`, 'error');
       }
     }
   };
@@ -179,15 +179,15 @@ export function useStudioApp() {
     if (!target) return;
     setConfirmModalConfig({
       isOpen: true,
-      title: 'Remove Frame Variant',
-      message: `Are you sure you want to permanently remove "${target.product_name}" from the frame catalog? This action will remove all pricing configuration for this size variant.`,
+      title: 'Remove Product',
+      message: `Are you sure you want to permanently remove "${target.product_name}" from the product? This action will remove all pricing configuration for this product.`,
       onConfirm: async () => {
         const res = await deleteProductApi(id);
         if (res.success) {
-          showToast(`Frame variant "${target.product_name}" removed successfully.`);
+          showToast(`Product "${target.product_name}" removed successfully.`);
           await loadDataFromDb();
         } else {
-          showToast(`Unable to remove frame variant. Please verify database records and try again.`, 'error');
+          showToast(`Unable to remove product. Please verify database records and try again.`, 'error');
         }
         setConfirmModalConfig((prev) => ({ ...prev, isOpen: false }));
       },
@@ -230,7 +230,7 @@ export function useStudioApp() {
         items: invoiceData.items,
       });
       if (res.success) {
-        showToast(`Invoice saved and recorded successfully.`);
+        showToast(`New Invoice #INV-${res.id} saved successfully.`);
         await loadDataFromDb();
       } else {
         showToast(`Unable to save invoice record. Please try again.`, 'error');

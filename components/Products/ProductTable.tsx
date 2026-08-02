@@ -29,7 +29,7 @@ export default function ProductTable({
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
           <input
             type="text"
-            placeholder="Search size variant (e.g. 12x18).."
+            placeholder="Search product.."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -37,7 +37,7 @@ export default function ProductTable({
         </div>
 
         <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-          Showing {products.length} sizes
+          Showing {products.length} products
         </div>
       </div>
 
@@ -45,10 +45,10 @@ export default function ProductTable({
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50/80 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 text-[11px] font-extrabold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
-              <th className="px-4 py-3">PRODUCT NAME / SIZE</th>
-              <th className="px-4 py-3">NORMAL PRICE</th>
+              <th className="px-4 py-3">PRODUCT NAME</th>
+              <th className="px-4 py-3">NORMAL FRAME PRICE</th>
               <th className="px-4 py-3">GLASS FRAME PRICE</th>
-              <th className="px-4 py-3">GST RATE (%)</th>
+              <th className="px-4 py-3">GST (%)</th>
               <th className="px-4 py-3">STATUS</th>
               <th className="px-4 py-3 text-center">ACTIONS</th>
             </tr>
@@ -105,9 +105,9 @@ export default function ProductTable({
                 <td colSpan={6} className="px-4 py-12 text-center text-slate-500 dark:text-slate-400">
                   <Package className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
                   <p className="font-semibold text-sm">
-                    {isSearching ? 'Searching database...' : 'No frame size variants found'}
+                    {isSearching ? 'Searching...' : 'No product found'}
                   </p>
-                  <p className="text-xs mt-1">Try adjusting your search query or add a new variant.</p>
+                  <p className="text-xs mt-1">Try adjusting your search query or add a new product.</p>
                 </td>
               </tr>
             )}
