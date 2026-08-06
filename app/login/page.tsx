@@ -109,7 +109,7 @@ function LoginForm() {
 
       {/* Login Form */}
       <form onSubmit={handleSubmit} className="space-y-5">
-        
+
         {/* Email / Username Input */}
         <div className="space-y-2">
           <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -182,7 +182,7 @@ function LoginForm() {
       {/* Security Footer Note */}
       <div className="pt-2 border-t border-slate-800/60 text-center flex items-center justify-center space-x-2 text-xs text-slate-500">
         <ShieldCheck className="w-4 h-4 text-emerald-400" />
-        <span>Encrypted with bcrypt & JWT authentication</span>
+        <span>Encrypted</span>
       </div>
 
     </div>
