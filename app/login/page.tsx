@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Camera, Lock, Mail, Eye, EyeOff, LogIn, Loader2, AlertCircle, ShieldCheck } from 'lucide-react';
 
@@ -9,11 +9,39 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const redirectTarget = searchParams.get('redirect') || '/';
 
+  const [studioName, setStudioName] = useState<string>('KA STUDIO RAMESWARAM');
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Fetch shop name and logo dynamically from database studio_details table
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/studio-info');
+        const data = await res.json();
+        if (isMounted && data?.success && data.studio) {
+          if (data.studio.studio_name) {
+            setStudioName(data.studio.studio_name);
+          }
+          if (data.studio.logo_url) {
+            setLogoUrl(data.studio.logo_url);
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching shop info for login page:', err);
+      }
+    })();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,12 +82,16 @@ function LoginForm() {
     <div className="w-full max-w-md bg-white/10 dark:bg-slate-900/80 backdrop-blur-2xl border border-white/20 dark:border-slate-800/80 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-indigo-950/50 relative z-10 space-y-8 transition-all">
       {/* Studio Brand Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white shadow-xl shadow-indigo-500/30 border border-indigo-400/30 transform hover:scale-105 transition-transform duration-300">
-          <Camera className="w-8 h-8" />
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white shadow-xl shadow-indigo-500/30 border border-indigo-400/30 transform hover:scale-105 transition-transform duration-300 overflow-hidden">
+          {logoUrl ? (
+            <img src={logoUrl} alt={studioName} className="w-full h-full object-cover" />
+          ) : (
+            <Camera className="w-8 h-8" />
+          )}
         </div>
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-100 to-indigo-300 bg-clip-text text-transparent">
-            KA STUDIO RAMESWARAMM
+            {studioName}
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Sign in to manage invoices, products, and studio details
