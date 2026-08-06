@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Camera, Phone, Mail, MapPin, Menu, X, Sun, Moon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Camera, Phone, Mail, MapPin, Sun, Moon, LogOut } from 'lucide-react';
 import { StudioDetails } from '@/lib/types';
 
 interface HeaderProps {
@@ -15,13 +16,24 @@ interface HeaderProps {
 }
 
 export default function Header({
-  mobileMenuOpen,
-  setMobileMenuOpen,
   darkMode,
   setDarkMode,
   logoUrl,
   studioInfo,
 }: HeaderProps) {
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      router.push('/login');
+      router.refresh();
+    }
+  };
+
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,7 +82,7 @@ export default function Header({
             </div>
           </div>
 
-          {/* Controls: Theme Switcher & Mobile Menu Toggle */}
+          {/* Controls: Theme Switcher & Logout Button */}
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -84,6 +96,15 @@ export default function Header({
               ) : (
                 <Moon className="w-4 h-4 text-indigo-600" />
               )}
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold transition-all focus:outline-none"
+              title="Sign Out"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
         </div>

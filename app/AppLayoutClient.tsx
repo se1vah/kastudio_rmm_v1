@@ -1,15 +1,16 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
 import SidebarNav from '@/components/SidebarNav';
 import ConfirmModal from '@/components/Common/ConfirmModal';
 import ToastNotification from '@/components/Common/ToastNotification';
-import MobileNavDrawer from '@/components/Common/MobileNavDrawer';
 import Footer from '@/components/Common/Footer';
 import { useDashboard } from './dashboard/DashboardContext';
 
 export default function AppLayoutClient({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const {
     products,
     invoices,
@@ -25,6 +26,11 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
     confirmModalConfig,
     setConfirmModalConfig,
   } = useDashboard();
+
+  // If on login page, render full-screen standalone page without main dashboard chrome
+  if (pathname === '/login') {
+    return <>{children}</>;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
@@ -46,9 +52,9 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
       />
 
       {/* Main Container */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 md:pb-8">
         <div className="flex flex-col md:flex-row gap-8">
-          {/* Desktop Sidebar Navigation */}
+          {/* Desktop & Mobile Sidebar Navigation */}
           <SidebarNav
             invoiceCount={invoices.length}
             productCount={products.filter((p) => p.status).length}

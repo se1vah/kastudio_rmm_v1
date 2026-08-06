@@ -23,7 +23,7 @@ export default function ProductFormModal({
     product_name: '',
     price: '',
     glass_price: '',
-    gst: '18',
+    gst: '',
   });
   const [isSaving, setIsSaving] = useState(false);
 
@@ -34,14 +34,14 @@ export default function ProductFormModal({
           product_name: product.product_name || '',
           price: product.price ? String(product.price) : '',
           glass_price: product.glass_price ? String(product.glass_price) : '',
-          gst: product.gst ? String(product.gst) : '18',
+          gst: product.gst ? String(product.gst) : '',
         });
       } else {
         setFormData({
           product_name: '',
           price: '',
           glass_price: '',
-          gst: '18',
+          gst: '',
         });
       }
     });

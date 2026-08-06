@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import { Invoice, Product, StudioDetails } from '@/lib/types';
 import {
   fetchProductsApi,
@@ -14,6 +15,7 @@ import {
 } from '@/lib/api';
 
 export function useStudioApp() {
+  const pathname = usePathname();
   const [products, setProducts] = useState<Product[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [studioInfo, setStudioInfo] = useState<StudioDetails | null>(null);
@@ -61,6 +63,7 @@ export function useStudioApp() {
 
   // Load initial data from database
   const loadDataFromDb = useCallback(async () => {
+    if (pathname === '/login') return;
     setLoading(true);
     try {
       const [prodsData, invsData, studioData] = await Promise.all([
@@ -81,9 +84,14 @@ export function useStudioApp() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
+    if (pathname === '/login') {
+      setLoading(false);
+      return;
+    }
+
     let isMounted = true;
     (async () => {
       setLoading(true);
@@ -113,7 +121,7 @@ export function useStudioApp() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [pathname]);
 
   // Sync dark mode class & save preference
   useEffect(() => {

@@ -72,7 +72,6 @@ export default function ProductFormFields({ formData, onChange }: ProductFormFie
           type="number"
           step="0.1"
           name="gst"
-          placeholder="18"
           value={formData.gst}
           onChange={onChange}
           className="w-full p-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
