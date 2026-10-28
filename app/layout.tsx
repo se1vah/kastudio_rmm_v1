@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     'GST Invoice',
   ],
   authors: [{ name: 'KA Studio Rameswaram' }],
+  icons: {
+    icon: '/api/favicon',
+    shortcut: '/api/favicon',
+    apple: '/api/favicon',
+  },
 };
 
 export default function RootLayout({

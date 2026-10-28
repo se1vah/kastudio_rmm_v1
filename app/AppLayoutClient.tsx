@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
 import SidebarNav from '@/components/SidebarNav';
@@ -27,6 +27,21 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
     confirmModalConfig,
     setConfirmModalConfig,
   } = useDashboard();
+
+  // Dynamically update site favicon to the uploaded studio logo
+  useEffect(() => {
+    const faviconHref = logoUrl || '/api/favicon';
+    const rels = ['icon', 'shortcut icon', 'apple-touch-icon'];
+    rels.forEach((rel) => {
+      let link = document.querySelector<HTMLLinkElement>(`link[rel='${rel}']`);
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = rel;
+        document.head.appendChild(link);
+      }
+      link.href = faviconHref;
+    });
+  }, [logoUrl]);
 
   // If on login page, render full-screen standalone page without main dashboard chrome
   if (pathname === '/login') {
