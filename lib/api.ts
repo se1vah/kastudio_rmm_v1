@@ -1,4 +1,4 @@
-import { Product, Invoice, StudioDetails, InvoiceFilter } from './types';
+import { Product, Invoice, StudioDetails, InvoiceFilter, Expense } from './types';
 
 async function safeJsonFetch(url: string, options?: RequestInit): Promise<Record<string, unknown>> {
   try {
@@ -116,6 +116,42 @@ export async function updateStudioInfoApi(formData: FormData): Promise<{ success
   return {
     success: Boolean(res.success),
     studio: res.studio as StudioDetails | undefined,
+    error: res.error as string | undefined,
+  };
+}
+
+export async function fetchExpensesApi(search?: string): Promise<Expense[]> {
+  const queryParams = new URLSearchParams();
+  if (search && search.trim()) {
+    queryParams.set('search', search.trim());
+  }
+  const url = queryParams.toString() ? `/api/expenses?${queryParams.toString()}` : '/api/expenses';
+  const data = await safeJsonFetch(url);
+  if (data?.success && Array.isArray(data.expenses)) return data.expenses as Expense[];
+  return [];
+}
+
+export async function createExpenseApi(
+  expenseData: Omit<Expense, 'id'> & { created_at?: string }
+): Promise<{ success: boolean; id?: number; error?: string }> {
+  const res = await safeJsonFetch('/api/expenses', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(expenseData),
+  });
+  return {
+    success: Boolean(res.success),
+    id: res.id as number | undefined,
+    error: res.error as string | undefined,
+  };
+}
+
+export async function deleteExpenseApi(id: number): Promise<{ success: boolean; error?: string }> {
+  const res = await safeJsonFetch(`/api/expenses/${id}`, {
+    method: 'DELETE',
+  });
+  return {
+    success: Boolean(res.success),
     error: res.error as string | undefined,
   };
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
-import { Invoice, Product, StudioDetails } from '@/lib/types';
+import { Invoice, Product, StudioDetails, Expense } from '@/lib/types';
 import {
   fetchProductsApi,
   createProductApi,
@@ -12,12 +12,16 @@ import {
   deleteInvoiceApi,
   fetchStudioInfoApi,
   updateStudioInfoApi,
+  fetchExpensesApi,
+  createExpenseApi,
+  deleteExpenseApi,
 } from '@/lib/api';
 
 export function useStudioApp() {
   const pathname = usePathname();
   const [products, setProducts] = useState<Product[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
   const [studioInfo, setStudioInfo] = useState<StudioDetails | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -66,13 +70,15 @@ export function useStudioApp() {
     if (pathname === '/login') return;
     setLoading(true);
     try {
-      const [prodsData, invsData, studioData] = await Promise.all([
+      const [prodsData, invsData, studioData, expData] = await Promise.all([
         fetchProductsApi(),
         fetchInvoicesApi(),
         fetchStudioInfoApi(),
+        fetchExpensesApi(),
       ]);
       setProducts(prodsData);
       setInvoices(invsData);
+      setExpenses(expData);
       if (studioData) {
         setStudioInfo(studioData);
         if (studioData.logo_url) {
@@ -88,7 +94,7 @@ export function useStudioApp() {
 
   useEffect(() => {
     if (pathname === '/login') {
-      setLoading(false);
+      Promise.resolve().then(() => setLoading(false));
       return;
     }
 
@@ -96,14 +102,16 @@ export function useStudioApp() {
     (async () => {
       setLoading(true);
       try {
-        const [prodsData, invsData, studioData] = await Promise.all([
+        const [prodsData, invsData, studioData, expData] = await Promise.all([
           fetchProductsApi(),
           fetchInvoicesApi(),
           fetchStudioInfoApi(),
+          fetchExpensesApi(),
         ]);
         if (isMounted) {
           setProducts(prodsData);
           setInvoices(invsData);
+          setExpenses(expData);
           if (studioData) {
             setStudioInfo(studioData);
             if (studioData.logo_url) {
@@ -266,9 +274,44 @@ export function useStudioApp() {
     });
   };
 
+  const handleSaveExpense = async (
+    expenseData: Omit<Expense, 'id'> & { created_at?: string }
+  ) => {
+    const res = await createExpenseApi(expenseData);
+    if (res.success) {
+      showToast(`Expense for "${expenseData.receiver_name}" recorded successfully.`);
+      await loadDataFromDb();
+      return true;
+    } else {
+      showToast(res.error || 'Unable to record expense. Please try again.', 'error');
+      return false;
+    }
+  };
+
+  const handleDeleteExpense = (id: number) => {
+    const target = expenses.find((e) => e.id === id);
+    const receiverText = target?.receiver_name ? ` for "${target.receiver_name}"` : '';
+    setConfirmModalConfig({
+      isOpen: true,
+      title: 'Delete Expense Record',
+      message: `Are you sure you want to permanently delete this expense record${receiverText}? This action cannot be undone.`,
+      onConfirm: async () => {
+        const res = await deleteExpenseApi(id);
+        if (res.success) {
+          showToast('Expense record deleted successfully.');
+          await loadDataFromDb();
+        } else {
+          showToast(res.error || 'Unable to delete expense record. Please try again.', 'error');
+        }
+        setConfirmModalConfig((prev) => ({ ...prev, isOpen: false }));
+      },
+    });
+  };
+
   return {
     products,
     invoices,
+    expenses,
     studioInfo,
     loading,
     darkMode,
@@ -287,6 +330,8 @@ export function useStudioApp() {
     handleDeleteProduct,
     handleSaveInvoice,
     handleDeleteInvoice,
+    handleSaveExpense,
+    handleDeleteExpense,
     loadDataFromDb,
   };
 }

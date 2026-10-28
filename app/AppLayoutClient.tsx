@@ -14,6 +14,7 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
   const {
     products,
     invoices,
+    expenses,
     studioInfo,
     darkMode,
     setDarkMode,
@@ -58,6 +59,7 @@ export default function AppLayoutClient({ children }: { children: React.ReactNod
           <SidebarNav
             invoiceCount={invoices.length}
             productCount={products.filter((p) => p.status).length}
+            expenseCount={expenses.length}
           />
 
           {/* Active View Shell */}

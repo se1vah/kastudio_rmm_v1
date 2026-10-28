@@ -136,6 +136,24 @@ LOCK TABLES `studio_details` WRITE;
 INSERT INTO `studio_details` VALUES (1,'KA STUDIO RAMESWARAM','Laskhmanan','+91 76390 903000','kastudiosrmm@gmail.com','Thittakudi, Rameswaram, Tamilnadu - 623526',NULL,'2026-08-01 18:29:00','2026-08-01 20:28:45');
 /*!40000 ALTER TABLE `studio_details` ENABLE KEYS */;
 UNLOCK TABLES;
+--
+-- Table structure for table `expenses`
+--
+
+DROP TABLE IF EXISTS `expenses`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `expenses` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `receiver_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `amount` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `payment_method` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'Cash',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

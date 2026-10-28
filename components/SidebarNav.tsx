@@ -7,17 +7,20 @@ import {
   LayoutDashboard,
   FileText,
   Package,
+  Receipt,
   Info,
 } from 'lucide-react';
 
 interface SidebarNavProps {
   invoiceCount: number;
   productCount: number;
+  expenseCount: number;
 }
 
 export default function SidebarNav({
   invoiceCount,
   productCount,
+  expenseCount,
 }: SidebarNavProps) {
   const pathname = usePathname();
 
@@ -35,6 +38,13 @@ export default function SidebarNav({
       icon: FileText,
       badge: invoiceCount,
       isActive: pathname.startsWith('/invoices') || pathname.startsWith('/dashboard/invoices'),
+    },
+    {
+      href: '/expenses',
+      label: 'Expenses',
+      icon: Receipt,
+      badge: expenseCount,
+      isActive: pathname.startsWith('/expenses') || pathname.startsWith('/dashboard/expenses'),
     },
     {
       href: '/products',

@@ -45,7 +45,16 @@ export interface InvoiceFilter {
   dateTo: string;
 }
 
-export type ActiveTab = 'dashboard' | 'invoices' | 'products' | 'studio-info';
+export interface Expense {
+  id: number;
+  receiver_name: string;
+  description: string;
+  amount: number;
+  payment_method: 'Cash' | 'UPI' | 'Card' | 'Net Banking';
+  created_at: string;
+}
+
+export type ActiveTab = 'dashboard' | 'invoices' | 'products' | 'expenses' | 'studio-info';
 
 export interface StudioDetails {
   id?: number;
