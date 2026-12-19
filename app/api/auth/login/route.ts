@@ -45,12 +45,21 @@ export async function POST(request: Request) {
       token,
     });
 
+    const forwardedProto = request.headers
+      .get('x-forwarded-proto')
+      ?.split(',')[0]
+      ?.trim()
+      .toLowerCase();
+    const isHttps = forwardedProto
+      ? forwardedProto === 'https'
+      : new URL(request.url).protocol === 'https:';
+
     response.cookies.set({
       name: 'auth_token',
       value: token,
       httpOnly: true,
       path: '/',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 7, // 7 days
     });

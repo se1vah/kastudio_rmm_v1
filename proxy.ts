@@ -4,7 +4,6 @@ import type { NextRequest } from 'next/server';
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const authToken = request.cookies.get('auth_token')?.value;
-
   // Rewrite /favicon.ico to /api/favicon to serve the uploaded studio logo
   if (pathname === '/favicon.ico') {
     return NextResponse.rewrite(new URL('/api/favicon', request.url));
