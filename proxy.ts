@@ -1,21 +1,28 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const CONFIGURED_PUBLIC_ORIGIN = process.env.APP_PUBLIC_URL
-  ? new URL(process.env.APP_PUBLIC_URL || "https://129.203.102.197:3000").origin
-  : null;
+const DEFAULT_PUBLIC_ORIGIN = 'https://129.203.102.197:3000';
+const PUBLIC_URL = new URL(process.env.APP_PUBLIC_URL || DEFAULT_PUBLIC_ORIGIN);
 
-function resolvePublicOrigin(request: NextRequest): string {
-  if (CONFIGURED_PUBLIC_ORIGIN) {
-    return CONFIGURED_PUBLIC_ORIGIN;
-  }
-
+function getRequestHost(request: NextRequest): string {
   const forwardedHost = request.headers
     .get('x-forwarded-host')
     ?.split(',')[0]
     ?.trim();
-  const host = forwardedHost || request.headers.get('host')?.trim();
+  return forwardedHost || request.headers.get('host')?.trim() || request.nextUrl.host;
+}
 
+function isLocalHost(host: string): boolean {
+  const hostname = host.replace(/^\[|\]$/g, '').split(':')[0].toLowerCase();
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
+}
+
+function resolvePublicOrigin(request: NextRequest): string {
+  if (process.env.APP_PUBLIC_URL) {
+    return PUBLIC_URL.origin;
+  }
+
+  const host = getRequestHost(request);
   if (host) {
     const forwardedProto = request.headers
       .get('x-forwarded-proto')
@@ -36,9 +43,10 @@ function resolvePublicOrigin(request: NextRequest): string {
 function buildPublicUrl(
   request: NextRequest,
   path: string,
-  queryParams?: Record<string, string | undefined | null>
+  queryParams?: Record<string, string | undefined | null>,
+  originOverride?: string
 ): URL {
-  const url = new URL(path, resolvePublicOrigin(request));
+  const url = new URL(path, originOverride || resolvePublicOrigin(request));
   if (queryParams) {
     for (const [key, value] of Object.entries(queryParams)) {
       if (value !== undefined && value !== null) {
@@ -64,6 +72,14 @@ export function proxy(request: NextRequest) {
     pathname.includes('.')
   ) {
     return NextResponse.next();
+  }
+
+  // Redirect non-local traffic on other hosts (e.g. kastudio.vercel.app) to PUBLIC_URL
+  const requestHost = getRequestHost(request);
+  if (!isLocalHost(requestHost) && requestHost !== PUBLIC_URL.host) {
+    const targetUrl = buildPublicUrl(request, pathname, undefined, PUBLIC_URL.origin);
+    targetUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(targetUrl);
   }
 
   // Redirect unauthenticated users to /login
