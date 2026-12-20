@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
   if (pathname === '/favicon.ico') {
     return NextResponse.rewrite(new URL('/api/favicon', request.url));
   }
-  console.log("")
+
   // Pass through static assets, Next internal files, and API endpoints
   if (
     pathname.startsWith('/_next') ||
